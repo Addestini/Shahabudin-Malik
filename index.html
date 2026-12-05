@@ -345,7 +345,7 @@ fbq('track', 'PageView');
   <p class="watch-first"><span>Most Important:</span> Pehle ye video dekho &mdash; sirf 2 min ka video</p>
 
   <div class="video-frame">
-    <iframe id="yt-frame" title="Video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <iframe id="yt-frame" title="Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
   </div>
 
   <div class="content-card">
@@ -375,14 +375,14 @@ fbq('track', 'PageView');
 </div>
 
 <!-- Round button, bottom-right: diamond icon, opens WhatsApp -->
-<a class="wa-diamond" id="wa-diamond" href="https://api.whatsapp.com/send?phone=‪918169087250‬" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+<a class="wa-diamond" id="wa-diamond" href="https://wa.me/918169087250" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 3h11.6a1 1 0 0 1 .8.4l3.2 4.3a1 1 0 0 1-.1 1.3l-9.2 11.6a1 1 0 0 1-1.6 0L2.1 9a1 1 0 0 1-.1-1.3l3.4-4.3A1 1 0 0 1 6.2 3zm.5 2-2 2.5h3.4l1.2-2.5H6.7zm4.7 0L10.2 7.5h3.6L12.6 5h-1.2zm3.3 0 1.2 2.5h3.4L17.3 5h-2.6zM4.4 9.5 12 19.1l7.6-9.6H4.4z"/></svg>
 </a>
 
 <script>
   try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; window.scrollTo(0, 0); } catch (e) {}
   // ---- SETTINGS ----
-  const WHATSAPP_NUMBER = "‪918169087250"; // country code + number, no + or spaces
+  const WHATSAPP_NUMBER = "918169087250"; // country code + number, no + or spaces
   const YOUTUBE_VIDEO_ID = "RxkgHmeLV1o";
   const AUTOPLAY_MUTED = false;   // false = YouTube player shows as it is, visitor taps play (sound works). true = starts by itself, but muted
   const VIDEO_IS_VERTICAL = false; // true if the video itself is 9:16 (Reel / Short style)
@@ -391,14 +391,14 @@ fbq('track', 'PageView');
 
   // ---- Video: the normal YouTube player, shown straight away ----
   document.getElementById('yt-frame').src =
-    'https://www.youtube-nocookie.com/embed/' + YOUTUBE_VIDEO_ID +
-    '?rel=0&modestbranding=1&playsinline=1' + (AUTOPLAY_MUTED ? '&autoplay=1&mute=1' : '');
+    'https://www.youtube.com/embed/' + YOUTUBE_VIDEO_ID +
+    '?rel=0&modestbranding=1&playsinline=1&enablejsapi=1' + (AUTOPLAY_MUTED ? '&autoplay=1&mute=1' : '');
   // ---------------------------------------------------------------
 
   // Round diamond button: a real link to WhatsApp (works inside Facebook/Instagram browsers too)
   var cleanNumber = String(WHATSAPP_NUMBER).replace(/\D/g, '');
   var waLink = document.getElementById('wa-diamond');
-  waLink.href = 'https://api.whatsapp.com/send?phone=' + cleanNumber;
+  waLink.href = 'https://wa.me/' + cleanNumber;
   waLink.addEventListener('click', function(){
     if (typeof fbq === 'function') fbq('track', 'Lead');
     // no preventDefault: the browser opens the link itself
