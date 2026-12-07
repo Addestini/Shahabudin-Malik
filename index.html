@@ -329,6 +329,9 @@ fbq('track', 'PageView');
     75%{transform:translateX(3px);}
   }
 
+  /* Diamond button stays hidden until the video reaches 1:45 */
+  .wa-diamond:not(.show){display:none;}
+
   @media (prefers-reduced-motion: reduce){
     .wa-diamond{animation:none;}
     *{transition:none !important;}
@@ -387,6 +390,7 @@ fbq('track', 'PageView');
   const AUTOPLAY_MUTED = false;   // false = YouTube player shows as it is, visitor taps play (sound works). true = starts by itself, but muted
   const VIDEO_IS_VERTICAL = false; // true if the video itself is 9:16 (Reel / Short style)
   const FULLSCREEN_FILL = false;   // true = a landscape video is zoomed to fill the whole phone screen in full-screen (sides get cropped); false = whole video visible with black bars
+  const SHOW_DIAMOND_AT = 105;     // seconds — diamond button appears when the video reaches 1:45 (105 sec)
   // --------------------------------------
 
   // ---- Video: the normal YouTube player, shown straight away ----
@@ -403,6 +407,31 @@ fbq('track', 'PageView');
     if (typeof fbq === 'function') fbq('track', 'Lead');
     // no preventDefault: the browser opens the link itself
   });
+
+  // ---- Show the diamond button once the video reaches SHOW_DIAMOND_AT, then keep it till the end ----
+  function showDiamond(){ waLink.classList.add('show'); }
+  var ytPlayer = null, ytTimer = null;
+  window.onYouTubeIframeAPIReady = function(){
+    ytPlayer = new YT.Player('yt-frame', {
+      events: {
+        onReady: function(){
+          ytTimer = setInterval(function(){
+            try {
+              if (ytPlayer.getCurrentTime() >= SHOW_DIAMOND_AT) {
+                showDiamond();
+                clearInterval(ytTimer); // once shown, it stays
+              }
+            } catch (e) {}
+          }, 500);
+        }
+      }
+    });
+  };
+  var ytApi = document.createElement('script');
+  ytApi.src = 'https://www.youtube.com/iframe_api';
+  ytApi.onerror = showDiamond; // safety: if YouTube's script can't load, show the button so visitors can still reach you
+  document.head.appendChild(ytApi);
+  // ---------------------------------------------------------------------------------------------------
 
   const privacyLink = document.getElementById('privacy-link');
   const privacyModal = document.getElementById('privacy-modal');
